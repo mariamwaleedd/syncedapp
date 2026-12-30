@@ -71,17 +71,17 @@ const Emergency = () => {
           animate="visible"
         >
           <motion.div variants={itemVariants} className="em-dial-grid">
-            <div className="em-dial-box red" onClick={() => setToastMsg(lang === 'ar' ? 'جاري الاتصال بـ 911...' : 'Calling 911...')}>
+            <div className="em-dial-box red" onClick={() => setToastMsg(lang === 'ar' ? 'جاري الاتصال بـ 122...' : 'Calling 122...')}>
               <Phone size={24} fill="white" stroke="none" />
-              <strong>911</strong>
-            </div>
-            <div className="em-dial-box orange" onClick={() => setToastMsg(lang === 'ar' ? 'جاري الاتصال بـ 122...' : 'Calling 122...')}>
-              <Ambulance size={24} strokeWidth={1.5} />
               <strong>122</strong>
             </div>
-            <div className="em-dial-box purple" onClick={() => setToastMsg(lang === 'ar' ? 'جاري الاتصال بـ 108...' : 'Calling 108...')}>
+            <div className="em-dial-box orange" onClick={() => setToastMsg(lang === 'ar' ? 'جاري الاتصال بـ 123...' : 'Calling 123...')}>
+              <Ambulance size={24} strokeWidth={1.5} />
+              <strong>123</strong>
+            </div>
+            <div className="em-dial-box purple" onClick={() => setToastMsg(lang === 'ar' ? 'جاري الاتصال بـ 180...' : 'Calling 180...')}>
               <Activity size={24} strokeWidth={1.5} />
-              <strong>108</strong>
+              <strong>180</strong>
             </div>
           </motion.div>
 

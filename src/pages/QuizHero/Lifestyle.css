@@ -266,3 +266,69 @@
   border-radius: 10px;
   margin: 20px auto 0;
 }
+
+.ls-form-scroll {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 28px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  backdrop-filter: blur(15px);
+}
+
+.ls-section label {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ls-options-grid, .ls-options-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ls-option-btn {
+  min-height: 48px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: white;
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ls-option-btn.active {
+  background: rgba(100, 181, 246, 0.15);
+  border-color: #64B5F6;
+  color: #64B5F6;
+  font-weight: 600;
+}
+
+.ls-slider-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ls-slider-box input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #64B5F6;
+}
+
+.ls-value-bubble {
+  padding: 8px 14px;
+  background: rgba(100, 181, 246, 0.15);
+  border-radius: 12px;
+  color: #64B5F6;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}

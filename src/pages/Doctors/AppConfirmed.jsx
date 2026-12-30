@@ -108,7 +108,7 @@ const AppConfirmed = () => {
           </div>
 
           <div className="ac-footer-btns">
-            <button className="ac-chat-btn" onClick={() => navigate('/chat')}>
+            <button className="ac-chat-btn" onClick={() => navigate('/doctors/chat')}>
               <MessageSquare size={20} />
               <span>Chat with Doctor</span>
             </button>

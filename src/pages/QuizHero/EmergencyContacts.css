@@ -269,3 +269,54 @@
   border-radius: 10px;
   margin: 20px auto 0;
 }
+
+.ec-gradient, .ec-grid-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.ec-gradient {
+  background: linear-gradient(180deg, rgba(100, 181, 246, 0.2) 0%, rgba(1, 4, 34, 0) 100%);
+  z-index: 1;
+}
+
+.ec-grid-overlay {
+  background-image: url('../../imgs/bg.png');
+  background-size: cover;
+  opacity: 0.35;
+  z-index: 2;
+}
+
+.ec-form-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 28px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  backdrop-filter: blur(15px);
+}
+
+.ec-input-wrap input,
+.ec-select {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  color: white;
+  font-family: var(--font-main);
+  font-size: 15px;
+  outline: none;
+}
+
+.ec-input-wrap input:focus,
+.ec-select:focus {
+  border-color: #64B5F6;
+}
+
+.ec-select option {
+  color: #010422;
+}

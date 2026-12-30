@@ -244,3 +244,61 @@
   border-radius: 10px;
   margin: 20px auto 0;
 }
+
+.gi-gradient, .gi-grid-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.gi-gradient {
+  background: linear-gradient(180deg, rgba(100, 181, 246, 0.2) 0%, rgba(1, 4, 34, 0) 100%);
+  z-index: 1;
+}
+
+.gi-grid-overlay {
+  background-image: url('../../imgs/bg.png');
+  background-size: cover;
+  opacity: 0.35;
+  z-index: 2;
+}
+
+.gi-form-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 28px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  backdrop-filter: blur(15px);
+}
+
+.gi-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gi-input-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.gi-input-group textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 14px 16px;
+  resize: vertical;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  color: white;
+  font-family: var(--font-main);
+  font-size: 15px;
+  outline: none;
+}
+
+.gi-input-group textarea:focus {
+  border-color: #64B5F6;
+}
