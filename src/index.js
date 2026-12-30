@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+import './pageStyles';
 import Routing from './Routing';
 import { HashRouter as Router } from 'react-router-dom';
 import { LanguageProvider } from './common/LanguageContext';

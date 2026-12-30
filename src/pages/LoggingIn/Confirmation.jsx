@@ -34,7 +34,7 @@ const Confirmation = () => {
   const verifyOtp = async () => {
     const email = localStorage.getItem('temp_email');
     const { data } = await supabase.from('application_login').select('otp_code').eq('email', email).single();
-    if (otpCodes.join('') === data.otp_code) {
+    if (data?.otp_code && otpCodes.join('') === data.otp_code) {
       await supabase.from('application_login').update({ verified: true }).eq('email', email);
       navigate('/confirmed');
     } else { setError(true); }

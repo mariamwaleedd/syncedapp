@@ -1,99 +1,102 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import Home from './pages/Home';
-
 import WelcomeScreen from './pages/LoggingIn/WelcomeScreen';
-import Login from './pages/LoggingIn/Login';
-import SignUp from './pages/LoggingIn/SignUp';
-import ForgetPass from './pages/LoggingIn/ForgetPass';
-import Registration from './pages/LoggingIn/Registration';
-import Confirmation from './pages/LoggingIn/Confirmation';
-import Confirmed from './pages/LoggingIn/Confirmed';
-import CreateHealthID from './pages/QuizHero/CreateHealthID';
-import PersonalInfo from './pages/QuizHero/PersonalInfo';
-import PhysicalStats from './pages/QuizHero/PhysicalStats';
-import MedicalHistory from './pages/QuizHero/MedicalHistory';
-import Lifestyle from './pages/QuizHero/Lifestyle';
-import GeneticInfo from './pages/QuizHero/GeneticInfo';
-import EmergencyContact from './pages/QuizHero/EmergencyContacts';
-import AllSet from './pages/QuizHero/AllSet';
+
+const Home = lazy(() => import('./pages/Home'));
+
+const Login = lazy(() => import('./pages/LoggingIn/Login'));
+const SignUp = lazy(() => import('./pages/LoggingIn/SignUp'));
+const ForgetPass = lazy(() => import('./pages/LoggingIn/ForgetPass'));
+const Registration = lazy(() => import('./pages/LoggingIn/Registration'));
+const Confirmation = lazy(() => import('./pages/LoggingIn/Confirmation'));
+const Confirmed = lazy(() => import('./pages/LoggingIn/Confirmed'));
+const CreateHealthID = lazy(() => import('./pages/QuizHero/CreateHealthID'));
+const PersonalInfo = lazy(() => import('./pages/QuizHero/PersonalInfo'));
+const PhysicalStats = lazy(() => import('./pages/QuizHero/PhysicalStats'));
+const MedicalHistory = lazy(() => import('./pages/QuizHero/MedicalHistory'));
+const Lifestyle = lazy(() => import('./pages/QuizHero/Lifestyle'));
+const GeneticInfo = lazy(() => import('./pages/QuizHero/GeneticInfo'));
+const EmergencyContact = lazy(() => import('./pages/QuizHero/EmergencyContacts'));
+const AllSet = lazy(() => import('./pages/QuizHero/AllSet'));
 
 // Quick Actions & Core Features
-import QuickActions from './pages/QuickActions/QuickActions';
-import HealthID from './pages/QuickActions/HealthID';
-import Medicine from './pages/QuickActions/Medicine';
-import HealthAI from './pages/QuickActions/HealthAI';
-import WellnessPage from './pages/QuickActions/WellnessPage';
-import FamilyHub from './pages/QuickActions/FamilyHub';
-import AddFamily from './pages/QuickActions/AddFamily';
-import Emergency from './pages/QuickActions/Emergency';
-import Doctors from './pages/QuickActions/Doctors';
-import MyDoctors from './pages/QuickActions/MyDoctors';
-import Reports from './pages/QuickActions/Reports';
-import Appointments from './pages/QuickActions/Appointments';
-import Devices from './pages/QuickActions/Devices';
-import DeviceDashboard from './pages/QuickActions/DeviceDashboard';
-import Settings from './pages/QuickActions/Settings';
-import Security from './pages/QuickActions/Security';
-import Privacy from './pages/QuickActions/Privacy';
-import Notifications from './pages/QuickActions/Notifications';
-import Accessibility from './pages/QuickActions/Accessibility';
-import Preferences from './pages/QuickActions/Preferences';
-import Records from './pages/QuickActions/Records';
-import PersonalDetails from './pages/QuickActions/PersonalDetails';
+const QuickActions = lazy(() => import('./pages/QuickActions/QuickActions'));
+const HealthID = lazy(() => import('./pages/QuickActions/HealthID'));
+const Medicine = lazy(() => import('./pages/QuickActions/Medicine'));
+const HealthAI = lazy(() => import('./pages/QuickActions/HealthAI'));
+const WellnessPage = lazy(() => import('./pages/QuickActions/WellnessPage'));
+const FamilyHub = lazy(() => import('./pages/QuickActions/FamilyHub'));
+const AddFamily = lazy(() => import('./pages/QuickActions/AddFamily'));
+const Emergency = lazy(() => import('./pages/QuickActions/Emergency'));
+const Doctors = lazy(() => import('./pages/QuickActions/Doctors'));
+const MyDoctors = lazy(() => import('./pages/QuickActions/MyDoctors'));
+const Reports = lazy(() => import('./pages/QuickActions/Reports'));
+const Appointments = lazy(() => import('./pages/QuickActions/Appointments'));
+const Devices = lazy(() => import('./pages/QuickActions/Devices'));
+const DeviceDashboard = lazy(() => import('./pages/QuickActions/DeviceDashboard'));
+const SuccessfullyPaired = lazy(() => import('./pages/QuickActions/SuccessfullyPaired'));
+const SyncingDevices = lazy(() => import('./pages/QuickActions/SyncingDevices'));
+const Settings = lazy(() => import('./pages/QuickActions/Settings'));
+const Security = lazy(() => import('./pages/QuickActions/Security'));
+const Privacy = lazy(() => import('./pages/QuickActions/Privacy'));
+const Notifications = lazy(() => import('./pages/QuickActions/Notifications'));
+const Accessibility = lazy(() => import('./pages/QuickActions/Accessibility'));
+const Preferences = lazy(() => import('./pages/QuickActions/Preferences'));
+const Records = lazy(() => import('./pages/QuickActions/Records'));
+const PersonalDetails = lazy(() => import('./pages/QuickActions/PersonalDetails'));
 
 // NEW Settings Pages
-import Profile from './pages/Settings/Profile';
-import SecurityDetails from './pages/Settings/SecurityDetails';
-import AccessibilitySettings from './pages/Settings/AccessibilitySettings';
-import HealthPreferences from './pages/Settings/HealthPreferences';
-import MedicalRecords from './pages/Settings/MedicalRecords';
-import AppointmentSettings from './pages/Settings/AppointmentSettings';
-import ConnectedDevices from './pages/Settings/ConnectedDevices';
-import NotificationSettings from './pages/Settings/NotificationSettings';
-import PrivacySettings from './pages/Settings/PrivacySettings';
-import EditProfile from './pages/Settings/EditProfile';
+const Profile = lazy(() => import('./pages/Settings/Profile'));
+const SecurityDetails = lazy(() => import('./pages/Settings/SecurityDetails'));
+const AccessibilitySettings = lazy(() => import('./pages/Settings/AccessibilitySettings'));
+const HealthPreferences = lazy(() => import('./pages/Settings/HealthPreferences'));
+const MedicalRecords = lazy(() => import('./pages/Settings/MedicalRecords'));
+const AppointmentSettings = lazy(() => import('./pages/Settings/AppointmentSettings'));
+const ConnectedDevices = lazy(() => import('./pages/Settings/ConnectedDevices'));
+const NotificationSettings = lazy(() => import('./pages/Settings/NotificationSettings'));
+const PrivacySettings = lazy(() => import('./pages/Settings/PrivacySettings'));
+const EditProfile = lazy(() => import('./pages/Settings/EditProfile'));
 
 // Help Center Hub & Guides
-import HelpCenter from './pages/HelpCenter/HelpCenter';
-import CompleteProfile from './pages/HelpCenter/CompleteProfile';
-import HealthBasics from './pages/HelpCenter/HealthBasics';
-import BloodTypeDNA from './pages/HelpCenter/BloodTypeDNA';
-import AllergiesConditions from './pages/HelpCenter/AllergiesConditions';
-import CompleteReview from './pages/HelpCenter/CompleteReview';
-import ErrorPage from './pages/ErrorPage';
+const HelpCenter = lazy(() => import('./pages/HelpCenter/HelpCenter'));
+const CompleteProfile = lazy(() => import('./pages/HelpCenter/CompleteProfile'));
+const HealthBasics = lazy(() => import('./pages/HelpCenter/HealthBasics'));
+const BloodTypeDNA = lazy(() => import('./pages/HelpCenter/BloodTypeDNA'));
+const AllergiesConditions = lazy(() => import('./pages/HelpCenter/AllergiesConditions'));
+const CompleteReview = lazy(() => import('./pages/HelpCenter/CompleteReview'));
+const ErrorPage = lazy(() => import('./pages/ErrorPage'));
 
 // Medicine Tracker Module
-import BasicInformation from './pages/MedicineTracker/BasicInformation';
-import DosageSchedule from './pages/MedicineTracker/DosageSchedule';
-import Reminders from './pages/MedicineTracker/Reminders';
-import AdditionalDetails from './pages/MedicineTracker/AdditionalDetails';
-import WaterIntake from './pages/WellnessLifestyle/WaterIntake';
-import SleepTracker from './pages/WellnessLifestyle/SleepTracker';
-import Nutrition from './pages/WellnessLifestyle/Nutrition';
-import Steps from './pages/WellnessLifestyle/Steps';
-import DrProfile from './pages/Doctors/DrProfile';
-import ChatDr from './pages/Doctors/ChatDr';
-import SelectDate from './pages/Doctors/SelectDate';
-import Details from './pages/Doctors/Details';
-import Payment from './pages/Doctors/Payment';
-import AppConfirmed from './pages/Doctors/AppConfirmed';
-import ReportView from './pages/Reports/ReportView';
-import UploadReport from './pages/Reports/UploadReport';
-import BloodNetwork from './pages/QuickActions/BloodNetwork';
-import AgreeTerms from './pages/FamilyHub/AgreeTerms';
-import AddMember from './pages/FamilyHub/AddMember';
-import ChooseAvatar from './pages/FamilyHub/ChooseAvatar';
-import FamilyProfile from './pages/FamilyHub/FamilyProfile';
-import FamilyAchievements from './pages/FamilyHub/FamilyAchievements';
-import FamilyChat from './pages/FamilyHub/FamilyChat';
-import SyncedAR from './pages/FamilyHub/SyncedAR';
-import AddReminder from './pages/QuickActions/AddReminder';
-import Goals from './pages/WellnessLifestyle/Goals';
-import Exercise from './pages/WellnessLifestyle/Exercise';
-import Mindfulness from './pages/WellnessLifestyle/Mindfulness';
-import AddExercise from './pages/WellnessLifestyle/AddExercise';
-import AddGoal from './pages/WellnessLifestyle/AddGoal';
+const BasicInformation = lazy(() => import('./pages/MedicineTracker/BasicInformation'));
+const DosageSchedule = lazy(() => import('./pages/MedicineTracker/DosageSchedule'));
+const Reminders = lazy(() => import('./pages/MedicineTracker/Reminders'));
+const AdditionalDetails = lazy(() => import('./pages/MedicineTracker/AdditionalDetails'));
+const WaterIntake = lazy(() => import('./pages/WellnessLifestyle/WaterIntake'));
+const SleepTracker = lazy(() => import('./pages/WellnessLifestyle/SleepTracker'));
+const Nutrition = lazy(() => import('./pages/WellnessLifestyle/Nutrition'));
+const Steps = lazy(() => import('./pages/WellnessLifestyle/Steps'));
+const DrProfile = lazy(() => import('./pages/Doctors/DrProfile'));
+const ChatDr = lazy(() => import('./pages/Doctors/ChatDr'));
+const SelectDate = lazy(() => import('./pages/Doctors/SelectDate'));
+const Details = lazy(() => import('./pages/Doctors/Details'));
+const Payment = lazy(() => import('./pages/Doctors/Payment'));
+const AppConfirmed = lazy(() => import('./pages/Doctors/AppConfirmed'));
+const ReportView = lazy(() => import('./pages/Reports/ReportView'));
+const UploadReport = lazy(() => import('./pages/Reports/UploadReport'));
+const BloodNetwork = lazy(() => import('./pages/QuickActions/BloodNetwork'));
+const AgreeTerms = lazy(() => import('./pages/FamilyHub/AgreeTerms'));
+const AddMember = lazy(() => import('./pages/FamilyHub/AddMember'));
+const ChooseAvatar = lazy(() => import('./pages/FamilyHub/ChooseAvatar'));
+const FamilyProfile = lazy(() => import('./pages/FamilyHub/FamilyProfile'));
+const FamilyAchievements = lazy(() => import('./pages/FamilyHub/FamilyAchievements'));
+const FamilyChat = lazy(() => import('./pages/FamilyHub/FamilyChat'));
+const SyncedAR = lazy(() => import('./pages/FamilyHub/SyncedAR'));
+const AddReminder = lazy(() => import('./pages/QuickActions/AddReminder'));
+const Goals = lazy(() => import('./pages/WellnessLifestyle/Goals'));
+const Exercise = lazy(() => import('./pages/WellnessLifestyle/Exercise'));
+const Mindfulness = lazy(() => import('./pages/WellnessLifestyle/Mindfulness'));
+const AddExercise = lazy(() => import('./pages/WellnessLifestyle/AddExercise'));
+const AddGoal = lazy(() => import('./pages/WellnessLifestyle/AddGoal'));
 
 const TitleUpdater = () => {
   const location = useLocation();
@@ -144,6 +147,7 @@ const Routing = () => {
   return (
     <>
       <TitleUpdater />
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<WelcomeScreen />} />
         <Route path="/home" element={<Home />} />
@@ -180,6 +184,8 @@ const Routing = () => {
         <Route path="/appointments" element={<Appointments/>} />
         <Route path="/devices" element={<Devices/>} />
         <Route path="/devicedashboard" element={<DeviceDashboard/>} />
+        <Route path="/successfullypaired" element={<SuccessfullyPaired/>} />
+        <Route path="/syncingdevice" element={<SyncingDevices/>} />
         <Route path="/settings" element={<Settings/>} />
         <Route path="/security" element={<Security/>} />
         <Route path="/privacy" element={<Privacy/>} />
@@ -253,6 +259,7 @@ const Routing = () => {
         <Route path="/*" element={<ErrorPage />} />
 
       </Routes>
+      </Suspense>
     </>
   );
 };

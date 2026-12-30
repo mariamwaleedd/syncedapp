@@ -143,7 +143,7 @@ const MyDoctors = () => {
                     <p>{t('emergency')}</p>
                   </div>
                 </div>
-                <span className="md-emerg-num">911</span>
+                <span className="md-emerg-num">123</span>
               </div>
 
               <div className="md-emerg-row md-glass orange">

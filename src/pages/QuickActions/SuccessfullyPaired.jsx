@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Bluetooth, Check, CheckCircle2, Watch } from 'lucide-react';
-import './SuccessfullyPaired.css';
+import './SuccessfulyPaired.css';
 
 const SuccessfullyPaired = () => {
   const navigate = useNavigate();

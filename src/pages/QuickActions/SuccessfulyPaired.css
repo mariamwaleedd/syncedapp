@@ -69,3 +69,6 @@
 .sy-m-body label { font-size: 13px; opacity: 0.5; font-weight: 500; }
 .sy-m-body p { font-size: 20px; font-weight: 700; margin: 4px 0 0; }
 .sy-m-body p span { font-size: 11px; opacity: 0.4; margin-left: 2px; }
+
+/* Back and action buttons sit on opposite sides */
+.db-header, .pa-header, .sy-header { display: flex; justify-content: space-between; }
